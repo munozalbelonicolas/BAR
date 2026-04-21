@@ -1,65 +1,94 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { motion, AnimatePresence } from "framer-motion";
+import TriptychSection from "@/components/TriptychSection";
+import AmbientParticles from "@/components/AmbientParticles";
+
+/* ═══════════════════════════════════════════════════════
+   🏠 HOME — Landing Page Principal (Tríptico)
+   3 columnas verticales: Salón · Bar · Boliche
+   ═══════════════════════════════════════════════════════ */
+
+/*
+  🔄 CONFIGURACIÓN DE SECCIONES
+  ─────────────────────────────
+  Para personalizar cada sección, modificá los siguientes campos:
+  - title: nombre de tu local
+  - subtitle: descripción breve
+  - image: ruta a tu imagen de fondo (colocar en /public/images/)
+  - logo: ruta a tu logo (colocar en /public/images/) — si no tenés, dejá undefined
+  - href: URL de destino
+  - accentColor: color de acento en formato hex
+*/
+
+interface SectionConfig {
+  title: string;
+  subtitle: string;
+  image: string;
+  logo?: string;  // 🔄 Descomentar cuando tengas tu logo
+  href: string;
+  accentColor: string;
+}
+
+const sections: SectionConfig[] = [
+  {
+    title: "Salón",                          // 🔄 REEMPLAZAR: nombre de tu salón
+    subtitle: "Eventos & Celebraciones",     // 🔄 REEMPLAZAR: subtítulo
+    image: "/images/salon.png",              // 🔄 REEMPLAZAR: tu imagen de fondo
+    logo: undefined,                         // 🔄 REEMPLAZAR: "/images/logo-salon.png"
+    href: "/salon",
+    accentColor: "#c084fc",                  // Violeta
+  },
+  {
+    title: "Bar",                            // 🔄 REEMPLAZAR: nombre de tu bar
+    subtitle: "Cocktails & Experiencias",    // 🔄 REEMPLAZAR: subtítulo
+    image: "/images/bar.png",               // 🔄 REEMPLAZAR: tu imagen de fondo
+    logo: undefined,                         // 🔄 REEMPLAZAR: "/images/logo-bar.png"
+    href: "/bar",
+    accentColor: "#22d3ee",                  // Cyan
+  },
+  {
+    title: "Boliche",                        // 🔄 REEMPLAZAR: nombre de tu boliche
+    subtitle: "Música & Noche",              // 🔄 REEMPLAZAR: subtítulo
+    image: "/images/boliche.png",           // 🔄 REEMPLAZAR: tu imagen de fondo
+    logo: undefined,                         // 🔄 REEMPLAZAR: "/images/logo-boliche.png"
+    href: "/boliche",
+    accentColor: "#f472b6",                  // Magenta
+  },
+];
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+    <AnimatePresence>
+      <main className="relative w-full min-h-screen bg-[#050507]">
+        {/* Ambient floating particles */}
+        <AmbientParticles count={25} />
+
+        {/* Triptych Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 w-full min-h-screen">
+          {sections.map((section, idx) => (
+            <TriptychSection
+              key={section.href}
+              title={section.title}
+              subtitle={section.subtitle}
+              image={section.image}
+              logo={section.logo}
+              href={section.href}
+              accentColor={section.accentColor}
+              index={idx}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          ))}
         </div>
+
+        {/* Neon divider lines (desktop only) */}
+        <div className="hidden md:block">
+          <div className="neon-divider" style={{ left: "33.333%" }} />
+          <div className="neon-divider" style={{ left: "66.666%" }} />
+        </div>
+
+        {/* Bottom gradient fade */}
+        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#050507] to-transparent z-10 pointer-events-none" />
       </main>
-    </div>
+    </AnimatePresence>
   );
 }
